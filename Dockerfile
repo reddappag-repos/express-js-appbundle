@@ -5,8 +5,11 @@ FROM node:24.8.0
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN apt-get update && \
-    apt-get install -y curl make ncat && \
-    apt-get clean
+    apt-get install -y --no-install-recommends \
+        -o Acquire::Retries=5 \
+        curl make ncat && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 RUN curl -fL https://install-cli.jfrog.io | sh
 
 # If you are building your code for production
